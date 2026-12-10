@@ -39,8 +39,31 @@ $('#order-form').addEventListener('submit',e=>{e.preventDefault();const data=Obj
 $('.search-toggle').addEventListener('click',()=>{document.querySelector('#shop').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#product-search').focus(),450)});
 const menuButton=$('.mobile-menu'),nav=$('.main-nav');menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});$$('.main-nav a').forEach(a=>a.addEventListener('click',()=>{menuButton.setAttribute('aria-expanded','false');nav.classList.remove('open')}));
 window.addEventListener('scroll',()=>$('.site-header').classList.toggle('scrolled',window.scrollY>40),{passive:true});
-// The hero is the only eager video. Other motion starts when visible, and never under reduced motion.
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduced){const lazyVideos=$$('.feature-video, .story-image video');const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const video=entry.target;video.load();if(video.classList.contains('feature-video'))video.play().catch(()=>{});observer.unobserve(video)}}),{rootMargin:'150px'});lazyVideos.forEach(v=>observer.observe(v));$('.video-toggle').addEventListener('click',async()=>{const video=$('.feature-video');if(!video.paused){video.pause();$('.video-toggle').classList.remove('playing');$('.video-toggle').innerHTML='Play film <span>▶</span>';return}try{await video.play();$('.video-toggle').classList.add('playing');$('.video-toggle').innerHTML='Pause film <span>Ⅱ</span>'}catch{announce('The film could not play. Please try again.')}})}else{$$('.feature-video,.story-image video,.hero-video').forEach(v=>v.removeAttribute('autoplay'))}
+// Keep both cinematic background videos muted, inline, and looping. Retry after
+// browsers suspend playback while a tab is hidden or a device wakes from sleep.
+const backgroundVideos=$$('.hero-video,.feature-video');
+backgroundVideos.forEach(video=>{
+  video.muted=true;
+  video.defaultMuted=true;
+  video.loop=true;
+  video.playsInline=true;
+});
+const playBackgroundVideos=()=>{
+  if(document.visibilityState==='hidden')return;
+  backgroundVideos.forEach(video=>{
+    if(video.paused){
+      const attempt=video.play();
+      if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>{});
+    }
+  });
+};
+backgroundVideos.forEach(video=>{
+  video.addEventListener('canplay',playBackgroundVideos);
+  video.addEventListener('pause',()=>{if(document.visibilityState==='visible')playBackgroundVideos()});
+});
+playBackgroundVideos();
+document.addEventListener('visibilitychange',playBackgroundVideos);
+window.addEventListener('pageshow',playBackgroundVideos);
+window.addEventListener('focus',playBackgroundVideos);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){setCartOpen(false);setModalOpen(false);menuButton.setAttribute('aria-expanded','false');nav.classList.remove('open')}});
 renderProducts();renderCart();
