@@ -1,0 +1,8 @@
+{
+  "name": "chocolate-vibes-storefront",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vercel dev"
+  }
+}

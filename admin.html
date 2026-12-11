@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Owner dashboard · Chocolate Vibes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-header"><a class="wordmark" href="/" aria-label="Chocolate Vibes home"><span class="wordmark-copy">Chocolate Vibes</span></a><span>PRIVATE OWNER DASHBOARD</span><button id="sign-out" hidden>Sign out</button></header>
+  <main class="admin-main">
+    <section class="admin-login" id="login-panel"><p class="eyebrow">WELCOME BACK</p><h1>Owner<br/><em>sign in.</em></h1><p>Sign in with the owner account to manage products, orders, and store visits.</p><form id="login-form"><label>Email<input name="email" type="email" autocomplete="username" required /></label><label>Password<input name="password" type="password" autocomplete="current-password" required /></label><button class="button button-dark" type="submit">Sign in <span>↗</span></button><p class="admin-message" aria-live="polite"></p></form><a class="text-link dark-link" href="/">← Return to the storefront</a></section>
+    <section class="admin-dashboard" id="dashboard" hidden>
+      <div class="admin-title"><div><p class="eyebrow">CHOCOLATE VIBES · OWNER</p><h1>Your <em>store.</em></h1></div><a class="text-link dark-link" href="/">View storefront ↗</a></div>
+      <div class="stats-grid"><article><span>VISITS</span><strong id="visits-stat">—</strong><small>Tracked page views</small></article><article><span>NEW ORDERS</span><strong id="orders-stat">—</strong><small>Waiting for review</small></article><article><span>ACTIVE PRODUCTS</span><strong id="products-stat">—</strong><small>Published in the shop</small></article></div>
+      <section class="admin-section"><div class="admin-section-head"><div><p class="eyebrow">YOUR COLLECTION</p><h2>Products</h2></div><button class="button button-dark" id="new-product">Add a product <span>+</span></button></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Price</th><th>Category</th><th>Stock</th><th>Visibility</th><th></th></tr></thead><tbody id="products-table"></tbody></table></div><p class="admin-message" id="product-message" aria-live="polite"></p></section>
+      <section class="admin-section"><div class="admin-section-head"><div><p class="eyebrow">CUSTOMER DETAILS · OWNER ONLY</p><h2>Orders</h2></div><button class="text-link dark-link" id="refresh-dashboard">Refresh ↻</button></div><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Placed</th></tr></thead><tbody id="orders-table"></tbody></table></div><p class="admin-message" id="order-message" aria-live="polite"></p></section>
+    </section>
+  </main>
+  <div class="admin-modal" id="product-modal" hidden><section role="dialog" aria-modal="true" aria-labelledby="product-modal-title"><button class="admin-modal-close" type="button" aria-label="Close">×</button><p class="eyebrow">THE CHOCOLATE EDIT</p><h2 id="product-modal-title">Add a <em>product.</em></h2><form id="product-form"><input name="id" type="hidden"/><input name="image_url" type="hidden"/><label>Product name<input name="name" maxlength="120" required/></label><label>Description<textarea name="description" maxlength="2000" rows="3" required></textarea></label><div class="form-row"><label>Price (BDT)<input name="price" type="number" min="0" step="1" required/></label><label>Category<select name="category"><option value="bars">Chocolate bars</option><option value="kunafa">Kunafa</option><option value="gifts">Gift boxes</option><option value="seasonal">Seasonal</option></select></label></div><div class="form-row"><label>Stock quantity <span class="admin-help">Leave blank if not tracked</span><input name="inventory" type="number" min="0" step="1"/></label><label>Product photo<input name="image" type="file" accept="image/jpeg,image/png,image/webp"/></label></div><label class="check-label"><input name="active" type="checkbox" checked/> Show this product in the shop</label><button class="button button-dark" type="submit">Save product <span>↗</span></button><p class="admin-message" aria-live="polite"></p></form></section></div>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
