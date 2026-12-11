@@ -124,7 +124,7 @@ alter table public.analytics_daily enable row level security;
 drop policy if exists "admins can read own admin row" on public.store_admins;
 create policy "admins can read own admin row" on public.store_admins for select to authenticated using (user_id = (select auth.uid()));
 drop policy if exists "public can see active products" on public.products;
-create policy "public can see active products" on public.products for select to anon, authenticated using (active or (select public.is_store_admin()));
+create policy "public can see active products" on public.products for select to anon, authenticated using (active);
 drop policy if exists "admins manage products" on public.products;
 create policy "admins manage products" on public.products for all to authenticated using ((select public.is_store_admin())) with check ((select public.is_store_admin()));
 drop policy if exists "admins see orders" on public.orders;
