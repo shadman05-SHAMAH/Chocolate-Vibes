@@ -9,7 +9,7 @@ The store is configured for Bangladesh and BDT. Checkout accepts cash on deliver
 ## One-time setup (no service account is created by this repository)
 
 1. Create a Supabase project when you are ready to enable live customer orders. Select a region suitable for your customers and keep a safe copy of the database credentials.
-2. In the Supabase SQL editor, run `supabase/migrations/202612110001_store_backend.sql`.
+2. In the Supabase SQL editor, run `supabase/migrations/202612110001_store_backend.sql`. If you already ran that file before this grant update, also run `supabase/migrations/202612110002_grant_data_api_access.sql` to grant Data API access explicitly.
 3. Create the owner account in Supabase Authentication. Then add its user ID to `store_admins` in the SQL editor:
 
    ```sql
